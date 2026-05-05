@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special for Aridanisa ✨</title>
+    <style>
+        body { background: #fff0f3; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .card { background: white; padding: 30px; border-radius: 25px; box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2); width: 85%; max-width: 380px; text-align: center; border: 2px solid #ffcad4; position: relative; }
+        h2 { color: #ff4b6e; font-size: 1.5rem; margin-bottom: 15px; min-height: 2rem; overflow: hidden; border-right: 3px solid #ff4b6e; white-space: nowrap; margin: 0 auto 15px; letter-spacing: 1px; }
+        .typing { animation: typing 1.5s steps(20, end), blink-caret .75s step-end infinite; }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: #ff4b6e; } }
+        p { color: #555; line-height: 1.7; font-size: 1.05rem; min-height: 120px; }
+        .btn-next { background: #ff4b6e; color: white; border: none; padding: 14px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 20px; width: 100%; box-shadow: 0 5px 15px rgba(255, 75, 110, 0.3); }
+        .btn-final { display: none; padding: 12px; border-radius: 15px; border: none; cursor: pointer; font-weight: bold; width: 100%; }
+        #btnYa { background: #4CAF50; color: white; margin-bottom: 10px; }
+        #btnNo { background: #f44336; color: white; position: absolute; left: 50%; transform: translateX(-50%); width: 100px; z-index: 999; }
+        .cat-img { width: 120px; height: 120px; margin-bottom: 15px; border-radius: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="mainCard">
+    <div id="halamanAwal">
+        <img src="https://tenor.com" class="cat-img">
+        <h2 id="judulAwal" class="typing">Halo Aridanisa...</h2>
+        <p>Ada pesan singkat nih buat kamu. Kamu siap dengerin ceritaku?</p>
+        <button class="btn-next" onclick="mulaiCerita()">Siap, Mulai!</button>
+    </div>
+
+    <div id="kontenCerita" style="display:none;">
+        <img id="catGif" src="https://tenor.com" class="cat-img">
+        <h2 id="judul">Awalnya...</h2>
+        <p id="teks">Dulu pas kelas 7, aku sering liat kamu di kelas VII-7. Awalnya cuma tertarik biasa, tapi lama-kelamaan aku mulai suka...</p>
+        <button class="btn-next" id="btnLanjut" onclick="nextStep()">Lanjut Baca..</button>
+        <div id="pilihanFinal" style="display:none; margin-top: 20px; min-height: 120px;">
+            <button class="btn-final" id="btnYa" onclick="terima()">Mau! ❤️</button>
+            <button class="btn-final" id="btnNo" onmouseover="kabur()" onclick="tolak()">Enggak</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let step = 0;
+    let runCount = 0;
+    const ceritanya = [
+        { img: "https://tenor.com", judul: "Malu-Malu", teks: "Jujur aku malu banget bilangnya, jadi aku pendem rasa itu sendirian. Dan itu berlanjut sampai kita kelas 8." },
+        { img: "https://tenor.com", judul: "Surat Itu...", teks: "Pas akhir kelas 8, aku beraniin diri buat nyuratin kamu lewat Fariz. Isinya: 'Aku suka kamu dari kelas 7'. Inget gak?" },
+        { img: "https://tenor.com", judul: "Sempat Nyerah", teks: "Pas kamu tanya 'beneran teu bogohna teh', aku bingung dan milih buat nyerah deketin kamu. Aku nyoba buat lupain kamu..." },
+        { img: "https://tenor.com", judul: "Gak Bisa Lupa", teks: "Ternyata aku gak bisa. Tiap ketemu kamu rasanya masih sama, padahal aku gak tau kamu tau aku apa enggak. Itu berlanjut sampai lulus." },
+        { img: "https://tenor.com", judul: "Sampai Sekarang", teks: "Rasa itu masih ada dari kelas 7 sampai sekarang. Terserah kamu mau percaya atau enggak. Tapi aku mau jujur..." },
+        { img: "https://tenor.com", judul: "Will You Be Mine?", teks: "Aridanisa, kamu mau gak jadi pacar aku?" }
+    ];
+
+    function mulaiCerita() {
+        document.getElementById('halamanAwal').style.display = 'none';
+        document.getElementById('kontenCerita').style.display = 'block';
+        resetTypingEffect(document.getElementById('judul'), "Awalnya...");
+    }
+
+    function resetTypingEffect(element, text) {
+        element.classList.remove('typing');
+        void element.offsetWidth;
+        element.innerHTML = text;
+        element.classList.add('typing');
+    }
+
+    function nextStep() {
+        if (step < ceritanya.length) {
+            document.getElementById('catGif').src = ceritanya[step].img;
+            document.getElementById('teks').innerHTML = ceritanya[step].teks;
+            resetTypingEffect(document.getElementById('judul'), ceritanya[step].judul);
+            if (step === ceritanya.length - 1) {
+                document.getElementById('btnLanjut').style.display = 'none';
+                document.getElementById('pilihanFinal').style.display = 'block';
+                document.getElementById('btnYa').style.display = 'block';
+                document.getElementById('btnNo').style.display = 'block';
+            }
+            step++;
+        }
+    }
+
+    function terima() {
+        const usernameIG = "_zull.iant"; 
+        document.getElementById('catGif').src = "https://tenor.com";
+        resetTypingEffect(document.getElementById('judul'), "Yeayyy! ❤️");
+        document.getElementById('teks').innerHTML = "Makasih ya Aridanisa! Aku seneng banget.\n\nKlik tombol di bawah buat kasih tau aku ya!";
+        document.getElementById('pilihanFinal').innerHTML = `<button class="btn-final" id="btnYa" style="display:block;" onclick="window.location.href='https://ig.me{usernameIG}'">Klik buat kasih tau aku ✨</button>`;
+    }
+
+    function tolak() {
+        document.getElementById('catGif').src = "https://tenor.com";
+        resetTypingEffect(document.getElementById('judul'), "I'm Fine...");
+        document.getElementById('teks').innerHTML = "Oke nggak apa-apa, aku juga nggak berharap banyak kok...\n\nGak tahu gimana ke depannya, terserah kamu aja ya. Makasih udah mau baca. 😊";
+        document.getElementById('pilihanFinal').innerHTML = `<button class="btn-next" onclick="location.reload()">Ulangi Cerita?</button>`;
+    }
+
+    function kabur() {
+        if (runCount < 5) { 
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 150);
+            const btnNo = document.getElementById('btnNo');
+            btnNo.style.position = "fixed";
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+            runCount++;
+        }
+    }
+</script>
+</body>
+</html>
